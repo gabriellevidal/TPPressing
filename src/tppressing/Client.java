@@ -1,0 +1,33 @@
+/* TPPressing
+ * VIDAL Gabrielle
+ * GERBER Apolline
+ * Groupe EA
+ * Client
+ * 16/11/26
+ */
+package tppressing;
+
+/**
+ *
+ * @author gyvid
+ */
+public class Client {
+    private String nom,tel,email;
+    public Client (String nom, String tel){
+        this.nom=nom;
+        this.tel=tel;
+        this.email=null;
+    }
+    public Client(String nom, String tel, String email){
+        this(nom,tel);
+        this.email=email;
+    }
+    
+    public String toString(){
+        String s= "nom : "+ nom+",tel : "+tel;
+        if (email!= null){
+            s+=", email : "+email;
+        }
+        return s;
+    }
+}

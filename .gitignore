@@ -1,0 +1,11 @@
+# Fichiers compilés et dossiers générés par NetBeans
+build/
+dist/
+*.class
+
+# Configuration locale de NetBeans (chemins propres à la machine)
+nbproject/private/
+
+# Fichiers de données créés à l'exécution du programme
+FichierClients.txt
+FichierDepots.txt
