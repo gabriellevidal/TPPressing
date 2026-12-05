@@ -13,17 +13,18 @@ package tppressing;
  */
 public class Client {
     private String nom,tel,email;
+
     public Client (String nom, String tel){
         this.nom=nom;
         this.tel=tel;
         this.email=null;
     }
-    
+
     public Client(String nom, String tel, String email){
         this(nom,tel);
         this.email=email;
     }
-    
+
     public String getNom() {
         return nom;
     }
@@ -31,7 +32,16 @@ public class Client {
     public String getTel() {
         return tel;
     }
-    
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email=email;
+    }
+
+    // Retourne true si le client appelant doit etre place apres l'autre.
     public boolean placerApres(Client autre){
         int compare = nom.compareTo(autre.nom);
         if (compare != 0) {
@@ -39,7 +49,7 @@ public class Client {
         }
         return tel.compareTo(autre.tel)>0;
     }
-    
+
     public String toString(){
         String s= "nom : "+ nom+",tel : "+tel;
         if (email!= null){
