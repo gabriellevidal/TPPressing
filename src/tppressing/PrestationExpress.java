@@ -18,12 +18,24 @@ public class PrestationExpress extends Prestation {
         this.repassage=repassage;
     }
     
+    public boolean getRepassage(){
+        return repassage;
+    }
+    
+    public double detachage(double[][] tabTarifs) {
+        return 0;
+    }
+    
     public double nettoyage(double[][] tabTarifs){
         double prix = super.nettoyage(tabTarifs);
         if (repassage){
             prix += tabTarifs[3][indiceCategorie()];
         }
         return prix;
+    }
+    
+    public String versFichier(){
+        return super.versFichier()+" : "+repassage;
     }
     
     public String toString(){

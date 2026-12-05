@@ -7,6 +7,8 @@
  */
 package tppressing;
 import java.time.LocalDateTime;
+import java.util.Locale;
+
 
 /**
  *
@@ -29,12 +31,50 @@ public class Depot {
         this.dateR=null;
     }
     
+     public int getNum() {
+        return num;
+    }
+
+    public Client getClient() {
+        return client;
+    }
+
+    public Prestation getPrest() {
+        return prest;
+    }
+
+    public double getPrix() {
+        return prix;
+    }
+    
+    public LocalDateTime getDateR() {
+        return dateR;
+    }
+    
     public LocalDateTime getDateD() {
         return dateD;
     }
     
+    public boolean estRetire() {
+        return dateR!=null;
+    }
+    
+    public void retirer(){
+        dateR = LocalDateTime.now().withSecond(0).withNano(0);
+    }
+    
+    public String versFichier(){
+        String s = num+" : "+dateD;
+        if (dateR!=null){
+            s += " : "+dateR;
+        }
+        s += "\n"+client.getNom()+" : "+client.getTel();
+        s += "\n"+prest.versFichier()+" : "+String.format(Locale.US,"%.2f",prix);
+        return s;
+    }
+    
     public String toString(){
-        String s="Num : "+num+", "+client+", "+prest+", Prix : "+prix+"€, date de depot :"+dateD;
+        String s="Num : "+num+", "+client+", "+prest+", Prix : "+prix+"euros, date de depot :"+dateD;
         if (dateR!=null){
             s+= ", Recupere le : "+dateR;
         }else{
