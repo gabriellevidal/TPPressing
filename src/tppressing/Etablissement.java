@@ -148,7 +148,7 @@ public class Etablissement {
 
         Client c = rechercher(nomC, tel);
         if (c == null) {
-            System.out.println("Nouveau client.");
+            System.out.println("Nouveau client enregistre");
             System.out.print("Adresse electronique (laisser vide si aucune) : ");
             String email = TPPressing.CLAVIER.nextLine();
             if (email.equals("")) {
@@ -168,15 +168,17 @@ public class Etablissement {
         double total = 0;
         while (choix != 0) {
             System.out.println("");
-            System.out.println("Type de prestation : 1 express, 2 standard, 3 intensive, 0 terminer");
+            System.out.println("Type de prestation : 1 express, 2 standard, 3 intensive, 0 fin du depot");
             System.out.print("Votre choix : ");
             choix = TPPressing.lireEntier(0, 3);
             if (choix != 0) {
+                System.out.println("Les categories de vetements sont distingues :");
+                System.out.println("A (leger), B (poids moyen) et C (vetement lourds ou structures)" );
                 System.out.print("Categorie du vetement (A, B ou C) : ");
                 char categorie = TPPressing.lireCategorie();
                 double prix;
                 if (choix == 1) {
-                    System.out.print("Faut-il repasser le vetement (o/n) ? ");
+                    System.out.print("Faut-il repasser le vetement (oui/non) ? ");
                     boolean repassage = TPPressing.lireOuiNon();
                     prix = ajouter(c, categorie, repassage);
                 } else if (choix == 2) {

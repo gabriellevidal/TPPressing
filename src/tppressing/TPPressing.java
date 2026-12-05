@@ -95,6 +95,7 @@ public class TPPressing {
         }
         return valeur;
     }
+ 
 
     public static char lireCategorie() {
         char categorie = ' ';
@@ -115,14 +116,14 @@ public class TPPressing {
         boolean ok = false;
         while (!ok) {
             String saisie = CLAVIER.nextLine().trim().toLowerCase();
-            if (saisie.equals("o") || saisie.equals("oui")) {
+            if (saisie.equals("oui") || saisie.equals("oui")) {
                 reponse = true;
                 ok = true;
-            } else if (saisie.equals("n") || saisie.equals("non")) {
+            } else if (saisie.equals("non") || saisie.equals("non")) {
                 reponse = false;
                 ok = true;
             } else {
-                System.out.print("Saisie invalide, repondez par o ou n : ");
+                System.out.print("Saisie invalide, repondez par oui ou non : ");
             }
         }
         return reponse;
