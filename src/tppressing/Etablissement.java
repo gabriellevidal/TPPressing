@@ -6,6 +6,7 @@
  * 16/11/26
  */
 package tppressing;
+import java.time.LocalDateTime;
 
 /**
  *
@@ -30,25 +31,66 @@ public class Etablissement {
         this.tabTarifs=tabTarifs;
     }
     
+    
     public void afficher(){
         System.out.println("Etablissement :"+nom);
-        System.out.println("Nombre de Clients : "+nbreClients+ " :");
-        for (int i = 0; i < nbreClients; i++) {
+        System.out.println("Nombre de Clients : "+nbreClients);
+        for (int i=0; i<nbreClients; i++) {
             System.out.println(tabClients[i]);
         }
-        System.out.println("Nombre de depots : "+nbreDepots+ " :");
-        for (int i = 0; i < nbreDepots; i++) {
+        System.out.println("Nombre de depots : "+nbreDepots);
+        for (int i=0; i<nbreDepots; i++) {
             System.out.println(tabDepots[i]);
         }
         
-        String[] phases = {"Lavage", "Séchage", "Détachage", "Repassage"};
+        System.out.println("");
+        String[] phases = {"Lavage", "Sechage", "Detachage", "Repassage"};
         System.out.println("Tarifs :");
-        for (int i = 0; i < tabTarifs.length; i++) {
+        for (int i=0; i<tabTarifs.length; i++) {
             System.out.print(phases[i] + " ");
-            for (int j = 0; j < tabTarifs[i].length; j++) {
+            for (int j=0; j<tabTarifs[i].length; j++) {
                 System.out.print(tabTarifs[i][j] + " ");
             }
             System.out.println();
         }
+    }
+    
+    public Client ajouter(String nom, String tel){
+        return ajouter(nom,tel,null);
+    }
+    
+    public Client ajouter(String nom, String tel, String email){
+        Client c = rechercher(nom, tel);
+        if (c==null && nbreClients<MAX_CLIENTS){
+            c = new Client(nom, tel, email);
+            int i = nbreClients;
+            while (i > 0 && tabClients[i-1].placerApres(c)) {
+                tabClients[i] = tabClients[i-1];
+                i--;
+            }
+            tabClients[i]=c;
+            nbreClients++;
+        }
+        return c; 
+    }
+    
+    public Client rechercher(String nom, String tel){
+        for(int i=0; i<nbreClients; i++){
+            if (tabClients[i].getNom().equals(nom) && tabClients[i].getTel().equals(tel)) {
+                return tabClients[i];
+            }
+        }
+        return null;
+    }
+    
+    public double ajouter(Client client, char categorie, boolean repassage){
+        if (nbreDepots >= MAX_DEPOTS) {
+            return -1;
+        }
+        Prestation p = new PrestationExpress(categorie, repassage);
+        double prix = p.nettoyage(tabTarifs);
+        tabDepots[nbreDepots] = new Depot(nbreDepots + 1, client, p, prix, LocalDateTime.now());
+        nbreDepots++;
+        return prix;
     }
 }

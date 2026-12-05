@@ -18,9 +18,26 @@ public class Client {
         this.tel=tel;
         this.email=null;
     }
+    
     public Client(String nom, String tel, String email){
         this(nom,tel);
         this.email=email;
+    }
+    
+    public String getNom() {
+        return nom;
+    }
+
+    public String getTel() {
+        return tel;
+    }
+    
+    public boolean placerApres(Client autre){
+        int compare = nom.compareTo(autre.nom);
+        if (compare != 0) {
+            return compare>0;
+        }
+        return tel.compareTo(autre.tel)>0;
     }
     
     public String toString(){

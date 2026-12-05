@@ -19,6 +19,7 @@ public class Depot {
     private double prix;
     private LocalDateTime dateD;
     private LocalDateTime dateR;
+    
     public Depot(int num, Client client, Prestation prest, double prix,LocalDateTime dateD){
         this.num=num;
         this.client=client;
@@ -27,6 +28,11 @@ public class Depot {
         this.dateD=dateD;
         this.dateR=null;
     }
+    
+    public LocalDateTime getDateD() {
+        return dateD;
+    }
+    
     public String toString(){
         String s="Num : "+num+", "+client+", "+prest+", Prix : "+prix+"€, date de depot :"+dateD;
         if (dateR!=null){

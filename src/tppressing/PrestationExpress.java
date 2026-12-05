@@ -17,8 +17,17 @@ public class PrestationExpress extends Prestation {
         super(categorie);
         this.repassage=repassage;
     }
+    
+    public double nettoyage(double[][] tabTarifs){
+        double prix = super.nettoyage(tabTarifs);
+        if (repassage){
+            prix += tabTarifs[3][indiceCategorie()];
+        }
+        return prix;
+    }
+    
     public String toString(){
-        String s= super.toString()+" Express";
+        String s= " Express, "+super.toString();
         if (repassage){
             s+=" avec repassage";
         }else{

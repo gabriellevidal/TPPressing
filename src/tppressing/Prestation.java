@@ -12,12 +12,29 @@ package tppressing;
  * @author gyvid
  */
 public class Prestation {
-    private char categorie;
+    private char categorie; // A (léger), B (poids moyen) ou C (lourd)
     public Prestation(char categorie){
         this.categorie=categorie;
     }
     
-    public String toString(){
-        return "Categorie : "+categorie;
+    protected int indiceCategorie() {
+        return categorie - 'A';
     }
+    
+    public double lavage(double[][] tabTarifs){
+        return tabTarifs[0][indiceCategorie()];
+    }
+      
+    public double sechage(double[][] tabTarifs){
+        return tabTarifs[1][indiceCategorie()];
+    }
+    
+     public double nettoyage(double[][] tabTarifs){
+        return lavage(tabTarifs) + sechage(tabTarifs);
+    }
+          
+    public String toString(){
+        return "categorie : "+categorie;
+    }
+    
 }
